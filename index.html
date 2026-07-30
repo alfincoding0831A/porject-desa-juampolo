@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desa Jumapolo - Desa Durian Terbaik</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #1a2e1a;
+      background: #f5f9f5;
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(245, 249, 245, 0.92);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+      border-bottom: 1px solid rgba(26, 46, 26, 0.06);
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #2d6a2d;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: #4a9e4a;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #1a2e1a;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #2d6a2d;
+    }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      width: 26px;
+      height: 2px;
+      background: #1a2e1a;
+      transition: 0.3s;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 5%;
+      background: linear-gradient(135deg, #e8f5e8 0%, #c8e6c9 30%, #a5d6a7 70%, #81c784 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.3) 0%, transparent 50%),
+                  radial-gradient(circle at 70% 50%, rgba(255,255,255,0.2) 0%, transparent 50%);
+      animation: float 15s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(-30px, -20px); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 0.5rem 1.5rem;
+      background: rgba(45, 106, 45, 0.12);
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #2d6a2d;
+      margin-bottom: 1.5rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      font-weight: 800;
+      color: #1a2e1a;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      letter-spacing: -2px;
+    }
+
+    .hero h1 span {
+      color: #2d6a2d;
+      position: relative;
+    }
+
+    .hero h1 span::after {
+      content: '';
+      position: absolute;
+      bottom: 4px;
+      left: 0;
+      width: 100%;
+      height: 8px;
+      background: rgba(45, 106, 45, 0.25);
+      border-radius: 4px;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: #3d5a3d;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      font-weight: 400;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.85rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background: #2d6a2d;
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #1a4f1a;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(45, 106, 45, 0.3);
+    }
+
+    .btn-outline {
+      border: 2px solid #2d6a2d;
+      color: #2d6a2d;
+    }
+
+    .btn-outline:hover {
+      background: #2d6a2d;
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      justify-content: center;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(26, 46, 26, 0.1);
+    }
+
+    .hero-stat h3 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #2d6a2d;
+    }
+
+    .hero-stat p {
+      font-size: 0.85rem;
+      margin: 0;
+      color: #5a7a5a;
+    }
+
+    /* Section */
+    section {
+      padding: 5rem 5%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-title h2 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #1a2e1a;
+      letter-spacing: -1px;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title p {
+      color: #5a7a5a;
+      max-width: 550px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+    }
+
+    .title-line {
+      width: 50px;
+      height: 3px;
+      background: #4a9e4a;
+      margin: 1rem auto;
+      border-radius: 2px;
+    }
+
+    /* About */
+    .about {
+      background: #fff;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .about-image {
+      width: 100%;
+      aspect-ratio: 4/3;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #a5d6a7, #66bb6a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-image::after {
+      content: '🌳';
+      font-size: 8rem;
+      opacity: 0.3;
+      position: absolute;
+    }
+
+    .about-image .emoji-main {
+      position: relative;
+      z-index: 1;
+      font-size: 6rem;
+    }
+
+    .about-text h3 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: #1a2e1a;
+    }
+
+    .about-text p {
+      color: #4a5a4a;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+
+    .about-values {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .value-item {
+      background: #f5f9f5;
+      padding: 1rem 1.25rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: #1a2e1a;
+    }
+
+    .value-item span {
+      font-size: 1.3rem;
+    }
+
+    /* Durian */
+    .durian {
+      background: linear-gradient(135deg, #fff8e1, #fff3cd);
+    }
+
+    .durian-container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .durian-showcase {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .durian-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+      border: 1px solid rgba(255, 193, 7, 0.2);
+    }
+
+    .durian-icon {
+      font-size: 5rem;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .durian-card h3 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .durian-card p {
+      color: #5a5a4a;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .durian-types {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .durian-type {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.75rem 1rem;
+      background: #fafaf5;
+      border-radius: 10px;
+      font-weight: 500;
+    }
+
+    .durian-type .name {
+      color: #1a2e1a;
+    }
+
+    .durian-type .rating {
+      color: #f9a825;
+    }
+
+    .durian-gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .durian-gallery-item {
+      aspect-ratio: 1;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      background: linear-gradient(135deg, #e8f5e8, #c8e6c9);
+      transition: transform 0.3s;
+    }
+
+    .durian-gallery-item:hover {
+      transform: scale(1.05);
+    }
+
+    .durian-gallery-item:nth-child(2) { background: linear-gradient(135deg, #fff8e1, #ffe082); }
+    .durian-gallery-item:nth-child(3) { background: linear-gradient(135deg, #e0f2f1, #b2dfdb); }
+    .durian-gallery-item:nth-child(4) { background: linear-gradient(135deg, #fce4ec, #f8bbd0); }
+
+    /* Keindahan */
+    .beauty {
+      background: #fff;
+    }
+
+    .beauty-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .beauty-card {
+      border-radius: 20px;
+      overflow: hidden;
+      background: #f5f9f5;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .beauty-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+    }
+
+    .beauty-card-image {
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+    }
+
+    .beauty-card:nth-child(1) .beauty-card-image { background: linear-gradient(135deg, #a5d6a7, #81c784); }
+    .beauty-card:nth-child(2) .beauty-card-image { background: linear-gradient(135deg, #80deea, #4dd0e1); }
+    .beauty-card:nth-child(3) .beauty-card-image { background: linear-gradient(135deg, #ffe082, #ffd54f); }
+    .beauty-card:nth-child(4) .beauty-card-image { background: linear-gradient(135deg, #ce93d8, #ab47bc); }
+    .beauty-card:nth-child(5) .beauty-card-image { background: linear-gradient(135deg, #ef9a9a, #e57373); }
+    .beauty-card:nth-child(6) .beauty-card-image { background: linear-gradient(135deg, #a5d6a7, #66bb6a); }
+
+    .beauty-card-content {
+      padding: 1.5rem;
+    }
+
+    .beauty-card-content h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: #1a2e1a;
+    }
+
+    .beauty-card-content p {
+      font-size: 0.9rem;
+      color: #5a7a5a;
+    }
+
+    /* Testimoni */
+    .testimonials {
+      background: linear-gradient(135deg, #e8f5e8, #e0f2f1);
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .testimonial-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+      border: 1px solid rgba(26, 46, 26, 0.06);
+    }
+
+    .testimonial-card .quote {
+      font-size: 1.8rem;
+      color: #4a9e4a;
+      margin-bottom: 0.75rem;
+    }
+
+    .testimonial-card p {
+      color: #4a5a4a;
+      font-style: italic;
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .testimonial-author .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #a5d6a7, #66bb6a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #fff;
+      font-size: 0.9rem;
+    }
+
+    .testimonial-author .name {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .testimonial-author .role {
+      font-size: 0.8rem;
+      color: #7a9a7a;
+    }
+
+    /* Footer */
+    footer {
+      background: #1a2e1a;
+      color: #c8dcc8;
+      padding: 4rem 5% 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .footer-brand h3 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      max-width: 350px;
+    }
+
+    .footer-col h4 {
+      color: #fff;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col li {
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-col a {
+      color: #a0b8a0;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.3s;
+    }
+
+    .footer-col a:hover {
+      color: #fff;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      font-size: 0.85rem;
+      color: #7a9a7a;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* Responsive */
+    @media (max-width: 968px) {
+      .hero h1 { font-size: 2.8rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .durian-showcase { grid-template-columns: 1fr; }
+      .beauty-grid { grid-template-columns: 1fr 1fr; }
+      .testimonial-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      nav ul { display: none; }
+      .menu-toggle { display: flex; }
+      .hero h1 { font-size: 2.2rem; }
+      .hero-stats { flex-direction: column; gap: 1.5rem; }
+      .about-values { grid-template-columns: 1fr; }
+      .beauty-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .section-title h2 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">Desa<span>Jumapolo</span></div>
+    <ul>
+      <li><a href="#tentang">Tentang</a></li>
+      <li><a href="#durian">Durian</a></li>
+      <li><a href="#keindahan">Keindahan</a></li>
+      <li><a href="#testimoni">Testimoni</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+    <div class="menu-toggle" onclick="this.classList.toggle('active'); document.querySelector('nav ul').style.display = document.querySelector('nav ul').style.display === 'flex' ? 'none' : 'flex'">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="hero-badge">🌿 Desa Wisata Terbaik</div>
+      <h1>Selamat Datang di <span>Desa Jumapolo</span></h1>
+      <p>Desa dengan durian terbaik, kerukunan warga yang hangat, pemandangan hijau yang asri, dan semangat gotong royong yang tak pernah padam.</p>
+      <div class="hero-buttons">
+        <a href="#tentang" class="btn btn-primary">Jelajahi Desa</a>
+        <a href="#durian" class="btn btn-outline">🍈 Lihat Durian</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <h3>500+</h3>
+          <p>Keluarga</p>
+        </div>
+        <div class="hero-stat">
+          <h3>50+</h3>
+          <p>Kebun Durian</p>
+        </div>
+        <div class="hero-stat">
+          <h3>100%</h3>
+          <p>Kerukunan</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tentang -->
+  <section class="about" id="tentang">
+    <div class="section-title">
+      <h2>Tentang Desa Jumapolo</h2>
+      <div class="title-line"></div>
+      <p>Desa yang terkenal dengan durian terbaik, masyarakat yang rukun, dan alam yang asri</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-image">
+        <div class="emoji-main">🌄</div>
+      </div>
+      <div class="about-text">
+        <h3>Desa dengan Segala Keindahan</h3>
+        <p>Desa Jumapolo adalah permata tersembunyi yang terkenal akan durian kualitas terbaik. Namun lebih dari itu, desa ini adalah rumah bagi masyarakat yang menjunjung tinggi nilai gotong royong, kerukunan, dan kebersamaan.</p>
+        <p>Dikelilingi perbukitan hijau, udaranya yang sejuk, dan pemandangan yang memanjakan mata, setiap sudut desa ini memancarkan kedamaian dan keindahan alam yang sesungguhnya.</p>
+        <div class="about-values">
+          <div class="value-item"><span>🤝</span> Gotong Royong</div>
+          <div class="value-item"><span>☮️</span> Rukun & Damai</div>
+          <div class="value-item"><span>🌿</span> Asri & Hijau</div>
+          <div class="value-item"><span>🍈</span> Durian Terbaik</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Durian -->
+  <section class="durian" id="durian">
+    <div class="durian-container">
+      <div class="section-title">
+        <h2>🍈 Durian Jumapolo</h2>
+        <div class="title-line"></div>
+        <p>Durian terbaik dengan rasa legit, tekstur creamy, dan aroma yang menggoda</p>
+      </div>
+      <div class="durian-showcase">
+        <div class="durian-card">
+          <div class="durian-icon">🍈</div>
+          <h3>Varietas Unggulan</h3>
+          <p>Berbagai jenis durian pilihan dari kebun-kebun terbaik Desa Jumapolo</p>
+          <div class="durian-types">
+            <div class="durian-type">
+              <span class="name">Durian Montong</span>
+              <span class="rating">⭐⭐⭐⭐⭐</span>
+            </div>
+            <div class="durian-type">
+              <span class="name">Durian Musang King</span>
+              <span class="rating">⭐⭐⭐⭐⭐</span>
+            </div>
+            <div class="durian-type">
+              <span class="name">Durian Bawor</span>
+              <span class="rating">⭐⭐⭐⭐⭐</span>
+            </div>
+            <div class="durian-type">
+              <span class="name">Durian Lokal Khas</span>
+              <span class="rating">⭐⭐⭐⭐⭐</span>
+            </div>
+          </div>
+        </div>
+        <div class="durian-gallery">
+          <div class="durian-gallery-item">🌳</div>
+          <div class="durian-gallery-item">🍈</div>
+          <div class="durian-gallery-item">🌴</div>
+          <div class="durian-gallery-item">🌸</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Keindahan -->
+  <section class="beauty" id="keindahan">
+    <div class="section-title">
+      <h2>Keindahan & Keasrian</h2>
+      <div class="title-line"></div>
+      <p>Pesona alam Desa Jumapolo yang hijau, rindang, dan menenangkan jiwa</p>
+    </div>
+    <div class="beauty-grid">
+      <div class="beauty-card">
+        <div class="beauty-card-image">🌄</div>
+        <div class="beauty-card-content">
+          <h3>Perbukitan Hijau</h3>
+          <p>Bukit-bukit hijau yang menyelimuti desa, menciptakan pemandangan yang menakjubkan setiap saat.</p>
+        </div>
+      </div>
+      <div class="beauty-card">
+        <div class="beauty-card-image">🌊</div>
+        <div class="beauty-card-content">
+          <h3>Air Terjun & Sungai</h3>
+          <p>Aliran sungai jernih dan air terjun kecil yang menyegarkan di tengah hutan desa.</p>
+        </div>
+      </div>
+      <div class="beauty-card">
+        <div class="beauty-card-image">🌅</div>
+        <div class="beauty-card-content">
+          <h3>Sunrise & Sunset</h3>
+          <p>Momen matahari terbit dan terbenam yang memukau dari puncak-puncak bukit desa.</p>
+        </div>
+      </div>
+      <div class="beauty-card">
+        <div class="beauty-card-image">🌺</div>
+        <div class="beauty-card-content">
+          <h3>Kebun Bunga</h3>
+          <p>Kebun bunga warna-warni yang menghiasi pekarangan dan tepi jalan desa.</p>
+        </div>
+      </div>
+      <div class="beauty-card">
+        <div class="beauty-card-image">🌴</div>
+        <div class="beauty-card-content">
+          <h3>Hutan Rindang</h3>
+          <p>Pepohonan rindang yang memberikan kesejukan dan udara segar sepanjang hari.</p>
+        </div>
+      </div>
+      <div class="beauty-card">
+        <div class="beauty-card-image">🍚</div>
+        <div class="beauty-card-content">
+          <h3>Sawah Terasering</h3>
+          <p>Sawah hijau bertingkat yang menghiasi lereng bukit dengan keindahan alam pedesaan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimoni -->
+  <section class="testimonials" id="testimoni">
+    <div class="section-title">
+      <h2>Kata Mereka</h2>
+      <div class="title-line"></div>
+      <p>Apa kata pengunjung dan warga tentang Desa Jumapolo</p>
+    </div>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <div class="quote">"</div>
+        <p>Durian Jumapolo benar-benar juara! Rasanya legit, creamy, dan aromanya khas. Belum pernah nemu durian seenak ini di tempat lain.</p>
+        <div class="testimonial-author">
+          <div class="avatar">BP</div>
+          <div>
+            <div class="name">Budi Prasetyo</div>
+            <div class="role">Pengunjung dari Jakarta</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="quote">"</div>
+        <p>Desa ini luar biasa! Warganya ramah, suasananya asri, bikin betah banget. Gotong royong di sini masih kental, bikin saya kangen kampung halaman.</p>
+        <div class="testimonial-author">
+          <div class="avatar">SN</div>
+          <div>
+            <div class="name">Sari Nurhayati</div>
+            <div class="role">Wisatawan</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="quote">"</div>
+        <p>Sebagai warga Jumapolo, saya bangga tinggal di desa ini. Alamnya hijau, udaranya sejuk, dan tetangga semua seperti keluarga sendiri.</p>
+        <div class="testimonial-author">
+          <div class="avatar">AW</div>
+          <div>
+            <div class="name">Agus Wijaya</div>
+            <div class="role">Warga Desa Jumapolo</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="kontak">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Desa Jumapolo</h3>
+        <p>Desa dengan durian terbaik, kerukunan warga, dan keindahan alam yang asri. Mari berkunjung dan rasakan sendiri pesonanya.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigasi</h4>
+        <ul>
+          <li><a href="#tentang">Tentang</a></li>
+          <li><a href="#durian">Durian</a></li>
+          <li><a href="#keindahan">Keindahan</a></li>
+          <li><a href="#testimoni">Testimoni</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Fasilitas</h4>
+        <ul>
+          <li><a href="#">Homestay</a></li>
+          <li><a href="#">Warung Makan</a></li>
+          <li><a href="#">Kebun Durian</a></li>
+          <li><a href="#">Tempat Wisata</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Kontak</h4>
+        <ul>
+          <li><a href="#">📧 info@desajumapolo.id</a></li>
+          <li><a href="#">📞 +62 812-3456-7890</a></li>
+          <li><a href="#">📍 Jumapolo, Karanganyar</a></li>
+          <li><a href="#">🌐 @desajumapolo</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Desa Jumapolo. Dibuat dengan cinta untuk desa tercinta.
+    </div>
+  </footer>
+
+</body>
+</html>
